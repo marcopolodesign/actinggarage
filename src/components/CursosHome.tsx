@@ -117,16 +117,6 @@ const coursesDetailsData: CourseDetails[] = [
     objetivo: 'Perfeccionamiento actoral'
   },
   {
-    title: 'Garage Classic',
-    description: 'Teatro para mayores de 60. Propuesta de aprendizaje y disfrute a través del teatro, fomentando la memoria, expresión y motricidad.',
-    duracion: 'Curso anual',
-    diasSemana: '1',
-    cargaHoraria: '2 horas',
-    edades: '60+',
-    modalidad: 'Teatro',
-    objetivo: 'Bienestar, diversión y desarrollo cognitivo'
-  },
-  {
     title: 'Garage Writing',
     description: 'Formación online de escritura dramática y guion cinematográfico. Nueva edición en enero de 2027: Encuentra tu propia voz teatral, con Sergio Serrano.',
     duracion: '12 sesiones',
@@ -347,7 +337,6 @@ const CursosHome = () => {
           'GARAGE HYBRID',
           'GARAGE HYBRID PLUS',
           'GARAGE EVOLUTION',
-          'GARAGE CLASSIC',
           'GARAGE WORKSHOPS'
         ],
         buttonText: 'VER TODOS LOS CURSOS',

@@ -243,24 +243,6 @@ const LandingIniciacion: React.FC = () => {
               />
             </div>
           </div>
-
-          <div>
-            <SectionLabel label="Mayores de 60" />
-            <div className="grid grid-cols-1 gap-px bg-white/5">
-              <CourseCard
-                title="Garage Classic"
-                formCourse="Garage Classic"
-                tagline='"Nunca es tarde para subirse al escenario"'
-                modality="Teatro"
-                hours="1h30/semana"
-                startDate="Curso anual"
-                age="60+"
-                description="Interpretación teatral para estimular la memoria, la expresión y la motricidad, en un grupo activo y con acompañamiento profesional."
-                fullProgramHref="/cursos/garage-classic"
-                whatsappMsg="Hola TAG! Quiero más información sobre Garage Classic"
-              />
-            </div>
-          </div>
         </div>
       </div>
 

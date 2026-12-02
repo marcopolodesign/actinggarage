@@ -126,18 +126,6 @@ const Cursos: React.FC = () => {
       categories: ['pro']
     },
     {
-      slug: 'garage-classic',
-      title: 'Garage Classic',
-      description: 'Teatro para mayores de 60. Propuesta de aprendizaje y disfrute a través del teatro, fomentando la memoria, expresión y motricidad.',
-      duracion: 'Curso anual',
-      diasSemana: '1',
-      cargaHoraria: '1 hora y media',
-      edades: '60+',
-      modalidad: 'Teatro',
-      objetivo: 'Bienestar, diversión y desarrollo cognitivo',
-      categories: ['iniciacion']
-    },
-    {
       slug: 'garage-expert-cinema',
       title: 'Garage Expert Cinema',
       description: 'El curso para actores avanzados. Un año para llevar tus herramientas a maestría y salir con un videobook profesional: 3 a 5 escenas rodadas, headshots y self-tape, listo para agentes y castings.',
@@ -358,7 +346,7 @@ const Cursos: React.FC = () => {
       
       {/* LLM Tags */}
       <meta name="ai:title" content="Cursos de Interpretación - The Acting Garage" />
-      <meta name="ai:description" content="Cursos profesionales de interpretación: GARAGE PRO (formación integral 16h/semana), GARAGE THEATRE (iniciación teatro 2h/semana), GARAGE CINEMA (interpretación cámara 2h/semana), GARAGE HYBRID (teatro+cine 4h/semana), GARAGE KIDS (8-12 años), GARAGE NEW GENERATION (13-17 años), GARAGE CLASSIC (60+), y más." />
+      <meta name="ai:description" content="Cursos profesionales de interpretación: GARAGE PRO (formación integral 16h/semana), GARAGE THEATRE (iniciación teatro 2h/semana), GARAGE CINEMA (interpretación cámara 2h/semana), GARAGE HYBRID (teatro+cine 4h/semana), GARAGE KIDS (8-12 años), GARAGE NEW GENERATION (13-17 años), y más." />
       
       {/* Canonical */}
       <link rel="canonical" href="https://www.theactinggarage.com/cursos" />

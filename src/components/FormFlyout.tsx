@@ -39,7 +39,6 @@ const COURSES = [
   'Garage New Generation Cámara',
   'Garage New Generation Hybrid',
   'Garage Evolution',
-  'Garage Classic',
   'Garage Workshops',
   'Garage Hybrid Nivel I',
   'Garage Hybrid Nivel II',

@@ -87,7 +87,6 @@ const ROUTES = [
   '/cursos/garage-hybrid-plus',
   '/cursos/garage-expert-cinema',
   '/cursos/garage-writing',
-  '/cursos/garage-classic',
   '/cursos/garage-kids',
   '/cursos/garage-new-generation',
 ];

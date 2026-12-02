@@ -16,6 +16,11 @@
       "statusCode": 301
     },
     {
+      "source": "/cursos/garage-classic",
+      "destination": "/cursos",
+      "statusCode": 301
+    },
+    {
       "source": "/cursos/garage-casal",
       "destination": "/cursos",
       "statusCode": 301
