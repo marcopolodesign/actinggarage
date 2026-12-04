@@ -14,6 +14,7 @@ export const TALLER: {
   rol: string;
   fecha: string;
   horario?: string;
+  modalidad?: string;
   descripcion: string;
   temas?: string[];
   metodo?: string;
@@ -30,6 +31,8 @@ export const TALLER: {
   imparte: 'Javier Olivares',
   rol: 'Guionista, creador de series y productor ejecutivo de «El Ministerio del Tiempo»',
   fecha: '16 y 17 de enero',
+  horario: 'De 9:00 a 14:00 h',
+  modalidad: 'Presencial',
   descripcion:
     'Una masterclass para explorar la creación de historias y personajes, la evolución de la ficción y la relación entre quien escribe y quien interpreta.',
   temas: [
@@ -48,7 +51,7 @@ export const TALLER: {
     { src: '/content/workshops/desde-el-guion-3.jpg', alt: 'Sobre Javier Olivares' },
   ],
   // Último momento en que se muestra (hora de Barcelona).
-  hasta: '2027-01-17T23:59:00+01:00',
+  hasta: '2027-01-17T14:00:00+01:00',
 };
 
 export const tallerVigente = () => Date.now() < new Date(TALLER.hasta).getTime();
@@ -89,6 +92,7 @@ const ProximoTaller: React.FC<{ className?: string }> = ({ className = '' }) => 
             {[
               { label: 'Fecha', value: TALLER.fecha },
               ...(TALLER.horario ? [{ label: 'Horario', value: TALLER.horario }] : []),
+              ...(TALLER.modalidad ? [{ label: 'Modalidad', value: TALLER.modalidad }] : []),
             ].map(({ label, value }) => (
               <div key={label} className="border border-white/10 px-4 py-2 flex flex-col">
                 <span className="text-white/40 text-[11px] uppercase tracking-widest font-druk">{label}</span>
