@@ -6,19 +6,49 @@ import { useFormFlyout } from '../context/FormFlyoutContext';
  * en /cursos y en /pro. Para cambiar de taller, editar TALLER; pasada la fecha `hasta`
  * el bloque se oculta solo, así no queda publicado un taller que ya pasó.
  */
-export const TALLER = {
+export const TALLER: {
+  etiqueta: string;
+  titulo: string;
+  subtitulo?: string;
+  imparte: string;
+  rol: string;
+  fecha: string;
+  horario?: string;
+  descripcion: string;
+  temas?: string[];
+  metodo?: string;
+  bio?: string;
+  premios?: string[];
+  imagen: string;
+  imagenesExtra?: { src: string; alt: string }[];
+  youtubeId?: string;
+  hasta: string;
+} = {
   etiqueta: 'Master Class',
-  titulo: 'Entrenamiento mental para actores',
-  imparte: 'Clara Núñez',
-  rol: 'Mental trainer',
-  fecha: 'Sábado 28 de noviembre',
-  horario: 'De 10:00 a 14:30 h',
+  titulo: 'Desde el guión',
+  subtitulo: 'De lo escrito a lo interpretado',
+  imparte: 'Javier Olivares',
+  rol: 'Guionista, creador de series y productor ejecutivo de «El Ministerio del Tiempo»',
+  fecha: '16 y 17 de enero',
   descripcion:
-    'Un taller práctico para gestionar el estrés, transformar los estados emocionales que te limitan y ganar seguridad en escena.',
-  imagen: '/content/workshops/entrenamiento-mental-actores.jpg',
-  youtubeId: 'U_GHojWg4XM',
+    'Una masterclass para explorar la creación de historias y personajes, la evolución de la ficción y la relación entre quien escribe y quien interpreta.',
+  temas: [
+    'Creación de historias y personajes.',
+    'Evolución de la ficción: del teatro al audiovisual.',
+    'Transformación y fragmentación del lenguaje narrativo.',
+    'La relación entre el guionista y el actor.',
+    'Diferentes técnicas y estilos de ficción.',
+  ],
+  metodo: 'A través del análisis y de ejemplos audiovisuales que acompañarán cada concepto.',
+  bio: 'Creador de series como Isabel, El Ministerio del Tiempo (junto a Pablo Olivares), Víctor Ros, Infidels y Ena, entre otras. Una trayectoria dedicada a la creación de historias y al desarrollo de la ficción televisiva.',
+  premios: ['1 Premio Nacional de Televisión', '3 Premios Ondas', '5 Premios Iris', '1 Premio Platino'],
+  imagen: '/content/workshops/desde-el-guion-1.jpg',
+  imagenesExtra: [
+    { src: '/content/workshops/desde-el-guion-2.jpg', alt: 'De lo escrito a lo interpretado: qué trabajaremos' },
+    { src: '/content/workshops/desde-el-guion-3.jpg', alt: 'Sobre Javier Olivares' },
+  ],
   // Último momento en que se muestra (hora de Barcelona).
-  hasta: '2026-11-28T14:30:00+01:00',
+  hasta: '2027-01-17T23:59:00+01:00',
 };
 
 export const tallerVigente = () => Date.now() < new Date(TALLER.hasta).getTime();
@@ -48,14 +78,17 @@ const ProximoTaller: React.FC<{ className?: string }> = ({ className = '' }) => 
           >
             {TALLER.titulo}
           </h3>
+          {TALLER.subtitulo && (
+            <p className="text-white font-druk uppercase text-xl mb-2">{TALLER.subtitulo}</p>
+          )}
           <p className="text-tag-yellow/80 font-garamond text-xl italic mb-6">
-            Con {TALLER.imparte}, {TALLER.rol.toLowerCase()}
+            Con {TALLER.imparte}, {TALLER.rol.charAt(0).toLowerCase() + TALLER.rol.slice(1)}
           </p>
 
           <div className="flex flex-wrap gap-2 mb-6">
             {[
               { label: 'Fecha', value: TALLER.fecha },
-              { label: 'Horario', value: TALLER.horario },
+              ...(TALLER.horario ? [{ label: 'Horario', value: TALLER.horario }] : []),
             ].map(({ label, value }) => (
               <div key={label} className="border border-white/10 px-4 py-2 flex flex-col">
                 <span className="text-white/40 text-[11px] uppercase tracking-widest font-druk">{label}</span>
@@ -79,6 +112,52 @@ const ProximoTaller: React.FC<{ className?: string }> = ({ className = '' }) => 
         </div>
       </div>
 
+      {(TALLER.temas || TALLER.bio) && (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-12">
+          {TALLER.temas && (
+            <div>
+              <h4 className="font-druk text-white uppercase text-2xl mb-4">¿Qué trabajaremos?</h4>
+              <ul className="space-y-2 mb-4">
+                {TALLER.temas.map((t) => (
+                  <li key={t} className="text-white/80 font-garamond text-xl leading-snug flex gap-3">
+                    <span className="text-tag-yellow">*</span>
+                    <span>{t}</span>
+                  </li>
+                ))}
+              </ul>
+              {TALLER.metodo && (
+                <p className="text-white/60 font-garamond text-lg italic leading-relaxed">{TALLER.metodo}</p>
+              )}
+            </div>
+          )}
+          {TALLER.bio && (
+            <div>
+              <h4 className="font-druk text-white uppercase text-2xl mb-4">Sobre {TALLER.imparte.split(' ')[0]}</h4>
+              <p className="text-white/70 font-garamond text-xl leading-relaxed mb-4">{TALLER.bio}</p>
+              {TALLER.premios && (
+                <ul className="space-y-1">
+                  {TALLER.premios.map((pr) => (
+                    <li key={pr} className="text-white/80 font-garamond text-lg flex gap-3">
+                      <span className="text-tag-yellow">*</span>
+                      <span>{pr}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          )}
+        </div>
+      )}
+
+      {TALLER.imagenesExtra && (
+        <div className="grid grid-cols-2 gap-3 mt-10">
+          {TALLER.imagenesExtra.map((img) => (
+            <img key={img.src} src={img.src} alt={img.alt} className="w-full h-auto block" loading="lazy" />
+          ))}
+        </div>
+      )}
+
+      {TALLER.youtubeId && (
       <div className="relative w-full mt-8" style={{ paddingTop: '56.25%' }}>
         <iframe
           className="absolute inset-0 w-full h-full"
@@ -89,7 +168,8 @@ const ProximoTaller: React.FC<{ className?: string }> = ({ className = '' }) => 
           referrerPolicy="strict-origin-when-cross-origin"
           allowFullScreen
         />
-      </div>
+        </div>
+      )}
     </div>
   );
 };
